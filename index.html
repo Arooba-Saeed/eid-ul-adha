@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eid ul Adha Mubarak - Arooba's Blessing</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    /* LOCAL FONT FACE INTEGRATION - CRUCIAL */
+    @font-face {
+      font-family: 'Craos';
+      src: url('./fonts/craos-serif-font/Craos-BF6a048be514ef2.otf') format('truetype');
+      font-weight: bold;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'sovelis';
+      src: url('./fonts/sovelis-font/Sovelis-BF6a06c5ce8f932.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    /* Font Mappings */
+    .font-craos { font-family: 'Craos', Georgia, serif; }
+    .font-sovelis { font-family: 'sovelis', Garamond, serif; }
+
+    /* CUSTOM ANIMATIONS */
+    @keyframes slow-breath {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 6px rgba(44,37,32,0.06)); }
+      50% { transform: scale(1.03); filter: drop-shadow(0 10px 15px rgba(44,37,32,0.12)); }
+    }
+    .animate-breath {
+      animation: slow-breath 6s ease-in-out infinite;
+    }
+
+    /* Vignette canvas shader layer */
+    .vintage-overlay {
+      pointer-events: none;
+      background: radial-gradient(circle, transparent 35%, rgba(44,37,32,0.15) 100%);
+    }
+    
+    body, html {
+      margin: 0;
+      padding: 0;
+      overflow: hidden; /* App-like non-scrollable experience */
+      background-color: #FBF9F1;
+    }
+    @keyframes lantern-swing {
+  0%, 100% { transform: rotate(-2deg); transform-origin: top center; }
+  50% { transform: rotate(2deg); transform-origin: top center; }
+}
+/* Apply this to your lantern images */
+.swing-effect {
+  animation: lantern-swing 4s ease-in-out infinite;
+}
+  </style>
+</head>
+<body class="w-screen h-screen flex items-center justify-center font-sovelis relative antialiased text-[#2C2520]">
+
+  <div class="absolute inset-0 z-0 bg-cover bg-center opacity-40 mix-blend-multiply" 
+       style="background-image: url('./images/the-new-york-public-library-qFToBE-k5zQ-unsplash.jpg');">
+  </div>
+  <div class="absolute inset-0 z-10 vintage-overlay"></div>
+
+  <canvas id="particleCanvas" class="absolute inset-0 z-20 pointer-events-none opacity-80"></canvas>
+
+  <main id="cardContainer" class="relative z-30 w-[90%] max-w-[420px] h-[580px] bg-[#F5F2EB]/95 backdrop-blur-sm rounded-3xl border border-[#C2B28F]/40 flex flex-col justify-between items-center text-center shadow-2xl transition-all duration-1000 transform scale-95 opacity-0 translate-y-4">
+    
+    <img src="./images/pngwing.com (22).png" alt="Frame Corner Top Left" class="absolute top-0 left-0 w-28 h-28 opacity-20 object-contain select-none mix-blend-multiply pointer-events-none p-2">
+    <img src="./images/pngwing.com (22).png" alt="Frame Corner Top Right" class="absolute top-0 right-0 w-28 h-28 opacity-20 object-contain scale-x-[-1] select-none mix-blend-multiply pointer-events-none p-2">
+    <img src="./images/pngwing.com (22).png" alt="Frame Corner Bottom Left" class="absolute bottom-0 left-0 w-28 h-28 opacity-20 object-contain scale-y-[-1] select-none mix-blend-multiply pointer-events-none p-2">
+    <img src="./images/pngwing.com (22).png" alt="Frame Corner Bottom Right" class="absolute bottom-0 right-0 w-28 h-28 opacity-20 object-contain scale-x-[-1] scale-y-[-1] select-none mix-blend-multiply pointer-events-none p-2">
+
+    <div id="frontView" class="w-full h-full flex flex-col justify-between items-center py-6 px-4 transition-all duration-500 ease-in-out">
+      
+      <div class="w-full flex justify-center space-x-12 mt-1 px-8 opacity-70">
+        <img src="./images/pngwing.com (24).png" alt="Hanging Lantern" class="h-16 w-auto object-contain">
+        <img src="./images/pngwing.com (24).png" alt="Hanging Lantern" class="h-16 w-auto object-contain scale-x-[-1]">
+      </div>
+
+      <div class="w-full flex justify-center -mt-8">
+        <div class="w-48 h-48 flex items-center justify-center overflow-hidden animate-breath">
+          <img src="./images/pngwing.com (25).png" alt="Moonlight Mosque Silhouette" class="max-w-full max-h-full object-contain">
+        </div>
+      </div>
+
+      <div class="space-y-1.5 px-3">
+        <h1 class="font-craos text-[2.6rem] sm:text-[3rem] uppercase tracking-wider text-[#2C2520] leading-none drop-shadow-sm">
+          Eid Mubarak
+        </h1>
+        <p class="font-sovelis text-xs uppercase tracking-[0.28em] text-[#5F6F52] font-semibold">
+          Blessed Eid Ul Adha
+        </p>
+      </div>
+
+      <button id="revealBtn" class="mb-4 px-7 py-2.5 rounded-full border border-[#C2B28F] text-[0.7rem] uppercase tracking-[0.22em] bg-[#FBF9F1] text-[#2C2520] hover:bg-[#2C2520] hover:text-[#FBF9F1] hover:border-[#2C2520] transition-all duration-300 shadow-sm font-sovelis active:scale-95">
+        Reveal Blessings
+      </button>
+
+    </div>
+
+    <div id="blessingView" class="absolute inset-0 w-full h-full flex flex-col justify-center items-center p-8 opacity-0 pointer-events-none transition-all duration-500 ease-in-out transform scale-95">
+      
+      <h2 class="font-craos text-2xl text-[#A05842] mb-1 uppercase tracking-wide">A Divine Prayer</h2>
+      
+      <div class="flex items-center space-x-2 my-4 w-2/3 opacity-30 mix-blend-multiply">
+        <div class="h-[1px] bg-[#2C2520] flex-grow"></div>
+        <div class="w-1.5 h-1.5 rotate-45 border border-[#2C2520] bg-transparent"></div>
+        <div class="h-[1px] bg-[#2C2520] flex-grow"></div>
+      </div>
+
+      <p class="font-sovelis text-[0.93rem] leading-relaxed text-[#2C2520]/95 font-medium max-w-[280px] text-center italic px-1">
+        "On this sacred occasion of Eid ul Adha, we celebrate the spirit of devotion, faith, and gratitude to the Almighty.<br/><br/>
+        May your family be wrapped in eternal warmth, your prayers be profoundly answered, and your home overflow with pure love."
+      </p>
+
+      <div class="flex items-center space-x-2 my-4 w-1/4 opacity-20 mix-blend-multiply">
+        <div class="h-[1px] bg-[#2C2520] flex-grow"></div>
+      </div>
+
+      <div class="space-y-0.5 mb-6">
+        <p class="font-sovelis text-[0.65rem] uppercase tracking-[0.2em] text-[#5F6F52] font-semibold">
+          — Heartfelt Greetings From —
+        </p>
+        <p class="font-craos text-2xl font-bold tracking-wide text-[#A05842] italic drop-shadow-sm">
+          Arooba
+        </p>
+      </div>
+
+      <button id="backBtn" class="flex items-center space-x-1.5 text-[0.68rem] uppercase tracking-[0.18em] text-[#2C2520]/50 hover:text-[#A05842] transition-colors duration-200 focus:outline-none">
+        <span>←</span>
+        <span class="border-b border-transparent hover:border-[#A05842]/40 pb-0.5">Return Cover</span>
+      </button>
+
+    </div>
+
+  </main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const card = document.getElementById("cardContainer");
+    const revealBtn = document.getElementById("revealBtn");
+    const backBtn = document.getElementById("backBtn");
+    const frontView = document.getElementById("frontView");
+    const blessingView = document.getElementById("blessingView");
+    const canvas = document.getElementById("particleCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // 1. Initial Intro Card Reveal
+    setTimeout(() => {
+      card.classList.remove("opacity-0", "scale-95", "translate-y-4");
+      card.classList.add("opacity-100", "scale-100", "translate-y-0");
+    }, 300);
+
+    // 2. Transition Forward to Blessing View
+    revealBtn.addEventListener("click", () => {
+      frontView.classList.add("opacity-0", "scale-95", "pointer-events-none");
+      
+      setTimeout(() => {
+        frontView.classList.add("hidden");
+        blessingView.classList.remove("hidden", "pointer-events-none");
+        setTimeout(() => {
+          blessingView.classList.add("opacity-100", "scale-100");
+        }, 50);
+        
+        // CUTE MAGICAL BURST: Spawns a ring of energetic star particles right from the card center
+        for(let i = 0; i < 20; i++) {
+          const p = new FallingStar(window.innerWidth / 2, window.innerHeight / 2);
+          p.isCelebration = true;
+          // Scatter them out radially in a circle
+          const angleRad = Math.random() * Math.PI * 2;
+          const force = Math.random() * 3 + 2;
+          this.speedX = Math.cos(angleRad) * force;
+          this.speedY = Math.sin(angleRad) * force;
+          particles.push(p);
+        }
+      }, 400);
+    });
+
+    // 3. Transition Backward back to Cover Page View
+    backBtn.addEventListener("click", () => {
+      blessingView.classList.remove("opacity-100", "scale-100");
+      blessingView.classList.add("opacity-0", "scale-95", "pointer-events-none");
+      
+      setTimeout(() => {
+        blessingView.classList.add("hidden");
+        frontView.classList.remove("hidden");
+        setTimeout(() => {
+          frontView.classList.remove("opacity-0", "scale-95", "pointer-events-none");
+        }, 50);
+      }, 400);
+    });
+
+    // 4. THE CODE-DRIVEN FALLING STAR ENGINE
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class FallingStar {
+      constructor(x, y) {
+        this.x = x || Math.random() * canvas.width;
+        // Start above the screen view field so they transition in smoothly
+        this.y = y === null || y === undefined ? -20 - (Math.random() * 50) : y;
+        this.size = Math.random() * 5 + 3; // Dainty, cute star sizing scale
+        
+        // Speed settings: positive numbers make them fall DOWNWARD
+        this.speedY = Math.random() * 0.6 + 0.2; // Slow, relaxing drift velocity
+        this.speedX = (Math.random() * 0.3 - 0.15) + Math.sin(Math.random() * Math.PI) * 0.05;
+        this.opacity = Math.random() * 0.6 + 0.3;
+        this.angle = Math.random() * 360;
+        this.spin = Math.random() * 0.6 - 0.3; // Gentle rotation twist
+        this.isCelebration = false;
+      }
+
+      update() {
+        if (this.isCelebration) {
+          // Slow down the explosion burst over time
+          this.speedX *= 0.95;
+          this.speedY *= 0.95;
+          this.opacity -= 0.015; // Make magic click bursts fade out seamlessly
+        } else {
+          // Standard downward rain movement
+          this.y += this.speedY;
+        }
+        
+        this.x += this.speedX;
+        this.angle += this.spin;
+
+        // RECYCLE MAP: If normal falling stars drop below viewport, spawn them back up top
+        if (!this.isCelebration && this.y > canvas.height + 20) {
+          this.y = -20;
+          this.x = Math.random() * canvas.width;
+          this.opacity = Math.random() * 0.6 + 0.3;
+        }
+      }
+
+      // MATHEMATICAL VECTOR STAR GENERATION
+      draw() {
+        if (this.opacity <= 0) return;
+
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.angle * Math.PI) / 180);
+        
+        // Add a soft golden glow effect behind each individual star point
+        ctx.shadowBlur = 6;
+        ctx.shadowColor = 'rgba(212, 175, 55, 0.4)';
+        ctx.fillStyle = '#DFBA73'; // Muted classic vintage gold tone
+
+        // Vector tracing coordinates for a symmetric 5-point star
+        ctx.beginPath();
+        const points = 5;
+        const outerRadius = this.size;
+        const innerRadius = this.size * 0.4; // Deep cut ratio for cute pointy stars
+        let rotation = (Math.PI / 2) * 3;
+        let step = Math.PI / points;
+
+        for (let i = 0; i < points; i++) {
+          let px = Math.cos(rotation) * outerRadius;
+          let py = Math.sin(rotation) * outerRadius;
+          ctx.lineTo(px, py);
+          rotation += step;
+
+          px = Math.cos(rotation) * innerRadius;
+          py = Math.sin(rotation) * innerRadius;
+          ctx.lineTo(px, py);
+          rotation += step;
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Initialize initial star array layout arrays
+    function initParticles() {
+      particles = [];
+      const count = window.innerWidth < 640 ? 15 : 35; // Throttled for mobile performance optimization
+      for (let i = 0; i < count; i++) {
+        // Distribute randomly across current viewport height on load
+        particles.push(new FallingStar(null, Math.random() * canvas.height));
+      }
+    }
+    initParticles();
+    animate();
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Clean up dead celebration explosion frames to optimize active memory
+      particles = particles.filter(p => !p.isCelebration || p.opacity > 0);
+
+      // Top off the backdrop matrix if normal rain counts drop low
+      const backgroundStars = particles.filter(p => !p.isCelebration).length;
+      const targetCount = window.innerWidth < 640 ? 15 : 35;
+      if (backgroundStars < targetCount) {
+        particles.push(new FallingStar());
+      }
+
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    // 5. PARALLAX MOUSE / TILT MOVEMENT SENSOR MATRIX
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+
+    function handleMove(clientX, clientY) {
+      const xFactor = (clientX - window.innerWidth / 2) / (window.innerWidth / 2);
+      const yFactor = (clientY - window.innerHeight / 2) / (window.innerHeight / 2);
+      
+      targetX = xFactor * 8; // Gentle 8px structural depth play response translation 
+      targetY = yFactor * 8;
+    }
+
+    window.addEventListener("mousemove", (e) => handleMove(e.clientX, e.clientY));
+    window.addEventListener("touchmove", (e) => {
+      if(e.touches.length > 0) {
+        handleMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    function smoothParallax() {
+      currentX += (targetX - currentX) * 0.08; 
+      currentY += (targetY - currentY) * 0.08;
+      
+      card.style.transform = `translate(${currentX}px, ${currentY}px)`;
+      requestAnimationFrame(smoothParallax);
+    }
+    smoothParallax();
+  });
+</script>
+</body>
+</html>
